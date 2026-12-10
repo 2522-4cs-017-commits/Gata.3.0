@@ -765,7 +765,7 @@
 }
 
 @media (min-width: 1280px) {
-  .workshops-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .workshops-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .workshop-card {

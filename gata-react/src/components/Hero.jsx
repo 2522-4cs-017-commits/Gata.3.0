@@ -46,11 +46,11 @@ export default function Hero() {
           <h2 className="hero-subtitle">GU TECH AI Talent Accelerator &amp; Internship Program</h2>
           <p className="hero-tagline">Learn. Experiment. Build. Showcase.</p>
           <p className="hero-desc">
-            Four days of hands-on technology workshops. One final showcase. Demonstrate your skills, explore emerging
-            technologies, and take the next step towards an internship.
+            Four days of hands-on technology workshops. Demonstrate your skills, explore emerging technologies, and
+            take the next step towards an internship.
           </p>
           <p className="hero-meta">
-            <strong>December 21–24 &amp; December 26, 2026</strong>
+            <strong>December 21–24, 2026</strong>
             <br />
             GU TECH Campus, Korangi, Karachi
           </p>
@@ -75,10 +75,6 @@ export default function Hero() {
               Explore the program <span aria-hidden="true">↓</span>
             </MagnetizeButton>
           </div>
-          <p className="hero-note">
-            <span className="hero-note-dot"></span>
-            Internship opportunity for top performers. Not guaranteed.
-          </p>
         </div>
       </div>
 

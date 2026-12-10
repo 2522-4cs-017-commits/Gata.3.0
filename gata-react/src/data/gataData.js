@@ -10,8 +10,8 @@ export const NAV_LINKS = [
 export const GLANCE = [
   { num: '01', val: '4 days', desc: 'Hands-on technical workshops' },
   { num: '02', val: '9 AM — 1 PM', desc: 'On each program day' },
-  { num: '03', val: '1 showcase', desc: 'Present your final project' },
-  { num: '04', val: 'GU TECH', desc: 'December 21–24 & December 26, 2026' },
+  { num: '03', val: '4 workshops', desc: 'Cybersecurity, AI, design & more' },
+  { num: '04', val: 'GU TECH', desc: 'December 21–24, 2026' },
 ];
 
 export const WORKSHOPS = [
@@ -47,14 +47,6 @@ export const WORKSHOPS = [
     speaker: 'Industry Experts',
     focus: 'AI-assisted development, agentic workflows, and building functional applications.',
   },
-  {
-    num: '05',
-    date: 'Saturday, Dec 26',
-    title: 'GATA Demo Day',
-    track: 'Final Project Showcase & Closing Ceremony',
-    speaker: 'Program Mentors, Evaluators & Guest Speakers',
-    focus: 'Project presentations, mentor feedback, internship shortlist announcement, awards, and certificates.',
-  },
 ];
 
 export const WORKSHOP_TIME = '09:00 AM — 01:00 PM';
@@ -66,15 +58,6 @@ export const INTERNSHIP_STEPS = [
   { num: '03', title: 'Stand out', desc: 'Top performers may be considered for an internship opportunity.' },
 ];
 
-export const DEMO_AGENDA = [
-  { time: '9:00–9:15 AM', activity: 'Welcome and opening remarks' },
-  { time: '9:15–11:15 AM', activity: 'Final project presentations and demonstrations' },
-  { time: '11:15–11:45 AM', activity: 'Guest talk and mentor feedback' },
-  { time: '11:45 AM–12:00 PM', activity: 'Student reflection and feedback' },
-  { time: '12:00–12:20 PM', activity: 'Winners and internship shortlist announcement' },
-  { time: '12:20–1:00 PM', activity: 'Certificate distribution, group photographs, and closing' },
-];
-
 export const FAQS = [
   {
     q: 'What is GATA 3.0?',
@@ -82,11 +65,11 @@ export const FAQS = [
   },
   {
     q: 'When and where will the sessions take place?',
-    a: 'Sessions run from 9:00 AM to 1:00 PM on each of the four workshop days (December 21–24, 2026) and on GATA Demo Day (December 26, 2026) at GU TECH Campus, Korangi, Karachi.',
+    a: 'Sessions run from 9:00 AM to 1:00 PM on each of the four workshop days (December 21–24, 2026) at GU TECH Campus, Korangi, Karachi.',
   },
   {
     q: 'What will I learn?',
-    a: 'Each day focuses on practical technical skills: CyberShield (Cybersecurity & Digital Resilience), Code to Care (Python & Applied AI in Healthcare), DesignLab (Design Thinking & UI/UX Prototyping), and Build with AI (Vibe Coding & Agentic AI), culminating in GATA Demo Day.',
+    a: 'Each day focuses on practical technical skills: CyberShield (Cybersecurity & Digital Resilience), Code to Care (Python & Applied AI in Healthcare), DesignLab (Design Thinking & UI/UX Prototyping), and Build with AI (Vibe Coding & Agentic AI).',
   },
   {
     q: 'Who can apply? Do I need AI experience?',
@@ -94,7 +77,7 @@ export const FAQS = [
   },
   {
     q: 'Is there a fee or a certificate?',
-    a: 'Participation fees, certificate details, and attendance or completion requirements are finalized by the organizers. Certificate distribution takes place during the Saturday Demo Day closing ceremony.',
+    a: 'Participation fees, certificate details, and attendance or completion requirements are finalized by the organizers. Certificate details will be shared by the organizers.',
   },
   {
     q: 'Does participation guarantee an internship?',

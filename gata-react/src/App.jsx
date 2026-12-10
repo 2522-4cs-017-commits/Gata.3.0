@@ -6,7 +6,6 @@ import AboutSection from './components/AboutSection.jsx';
 import WorkshopsSection from './components/WorkshopsSection.jsx';
 import InternshipSection from './components/InternshipSection.jsx';
 import TimetableSection from './components/TimetableSection.jsx';
-import ShowcaseSection from './components/ShowcaseSection.jsx';
 import MentorsSection from './components/MentorsSection.jsx';
 import FaqsSection from './components/FaqsSection.jsx';
 import RegisterSection from './components/RegisterSection.jsx';
@@ -25,7 +24,6 @@ export default function App() {
         <WorkshopsSection />
         <InternshipSection />
         <TimetableSection />
-        <ShowcaseSection />
         <MentorsSection />
         <FaqsSection />
         <RegisterSection />

@@ -9,7 +9,7 @@ export default function WorkshopsSection() {
         <div>
           <SectionLabel light>02 / Your learning journey</SectionLabel>
           <h2 className="display-heading">
-            Four workshops.<br />One final showcase.
+            Four days.<br />Four workshops.
           </h2>
         </div>
         <p className="journey-sub">

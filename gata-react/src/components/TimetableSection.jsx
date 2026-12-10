@@ -7,7 +7,7 @@ export default function TimetableSection() {
       <SectionLabel light>04 / Official schedule</SectionLabel>
       <h2 id="timetable-title" className="display-heading">Workshop timetable</h2>
       <p style={{ marginTop: '1rem', fontSize: '0.875rem', lineHeight: '1.75rem' }}>
-        December 21–24 &amp; December 26, 2026 · GU TECH Campus, Korangi, Karachi
+        December 21–24, 2026 · GU TECH Campus, Korangi, Karachi
       </p>
       <p className="scroll-hint">Scroll the table sideways to see all columns.</p>
 
@@ -42,8 +42,7 @@ export default function TimetableSection() {
       </div>
 
       <p style={{ marginTop: '1.25rem', fontSize: '0.875rem', lineHeight: '1.75rem' }}>
-        Friday, December 25 is reserved for project preparation. Room details will be shared with registered
-        participants before the program.
+        Room details will be shared with registered participants before the program.
       </p>
     </section>
   );

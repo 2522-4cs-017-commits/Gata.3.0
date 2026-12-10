@@ -18,12 +18,17 @@ export default function RegisterSection() {
     const formData = new FormData(e.currentTarget);
     const fullName = String(formData.get('fullName') || '').trim().slice(0, 120);
     const email = String(formData.get('email') || '').trim().slice(0, 254);
+    const phone = String(formData.get('phone') || '').trim().slice(0, 30);
     const website = String(formData.get('website') || '').trim();
     const availability = formData.get('availability') === 'on';
     const consent = formData.get('consent') === 'on';
 
-    if (!fullName || !EMAIL_RE.test(email)) {
-      setFormError('Please enter your full name and a valid email address.');
+    if (!fullName || !phone) {
+      setFormError('Please enter your full name and Phone / WhatsApp number.');
+      return;
+    }
+    if (email && !EMAIL_RE.test(email)) {
+      setFormError('Please enter a valid email address or leave it blank.');
       return;
     }
     if (!availability || !consent) {
@@ -49,7 +54,7 @@ export default function RegisterSection() {
           form does not confirm admission.
         </p>
         <div className="register-meta">
-          <p>December 21–24 &amp; December 26, 2026 · 9:00 AM–1:00 PM</p>
+          <p>December 21–24, 2026 · 9:00 AM–1:00 PM</p>
           <p style={{ marginTop: '0.75rem' }}>GU TECH Campus, Korangi, Karachi</p>
         </div>
       </div>
@@ -62,12 +67,12 @@ export default function RegisterSection() {
               <input name="fullName" type="text" required maxLength={120} className="field-input" />
             </label>
             <label className="field-label">
-              Email address *
-              <input name="email" type="email" required maxLength={160} className="field-input" />
+              Email address (optional)
+              <input name="email" type="email" maxLength={160} className="field-input" />
             </label>
             <label className="field-label">
-              Phone / WhatsApp
-              <input name="phone" type="tel" maxLength={30} className="field-input" />
+              Phone / WhatsApp *
+              <input name="phone" type="tel" required maxLength={30} className="field-input" />
             </label>
             <label className="field-label">
               University / institution
@@ -82,8 +87,8 @@ export default function RegisterSection() {
               <textarea name="background" maxLength={1500} rows={2} className="field-textarea" />
             </label>
             <label className="field-label sm-span-2">
-              Why would you like to participate? (optional)
-              <textarea name="motivation" maxLength={1500} rows={2} className="field-textarea" />
+              How did you get to know about GATA 3.0?
+              <textarea name="referralSource" maxLength={1500} rows={2} className="field-textarea" />
             </label>
             <label className="hidden" aria-hidden="true">
               Leave blank
@@ -91,7 +96,7 @@ export default function RegisterSection() {
             </label>
             <label className="check-label sm-span-2">
               <input name="availability" type="checkbox" required />
-              <span>I can attend all five program days from 9:00 AM to 1:00 PM, including Demo Day.</span>
+              <span>I can attend all four program days from 9:00 AM to 1:00 PM.</span>
             </label>
             <label className="check-label sm-span-2">
               <input name="consent" type="checkbox" required />
