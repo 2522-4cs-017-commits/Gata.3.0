@@ -5,14 +5,17 @@ import AttendingCard from './AttendingCard.jsx';
 import { MagnetizeButton } from '@/components/ui/magnetize-button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SHEET_ENDPOINT = import.meta.env.VITE_SHEET_ENDPOINT;
 
 export default function RegisterSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [registeredName, setRegisteredName] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (submitting) return;
     setFormError('');
 
     const formData = new FormData(e.currentTarget);
@@ -38,6 +41,39 @@ export default function RegisterSection() {
     if (website) {
       setFormError('Unable to submit this form.');
       return;
+    }
+
+    if (SHEET_ENDPOINT) {
+      setSubmitting(true);
+      try {
+        // text/plain keeps this a "simple" request, so no CORS preflight is
+        // needed (Apps Script web apps do not answer OPTIONS requests).
+        const res = await fetch(SHEET_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            fullName,
+            phone,
+            email,
+            institution: String(formData.get('institution') || '').trim(),
+            degree: String(formData.get('degree') || '').trim(),
+            background: String(formData.get('background') || '').trim(),
+            referralSource: String(formData.get('referralSource') || '').trim(),
+            website,
+            availability,
+            consent,
+          }),
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || 'Submission failed');
+      } catch {
+        setFormError('We could not submit your registration. Please check your connection and try again.');
+        setSubmitting(false);
+        return;
+      }
+      setSubmitting(false);
+    } else {
+      console.warn('VITE_SHEET_ENDPOINT is not set: registration was NOT saved anywhere.');
     }
 
     setRegisteredName(fullName);
@@ -115,16 +151,16 @@ export default function RegisterSection() {
               id="submit-btn"
               className="btn btn-maroon sm-span-2"
               style={{ width: '100%' }}
+              disabled={submitting}
               particleCount={14}
               attractRadius={50}
               particleClassName="bg-[#ff8a8e]"
             >
-              Register your interest
+              {submitting ? 'Submitting…' : 'Register your interest'}
               <ArrowIcon />
             </MagnetizeButton>
             <p className="sm-span-2" style={{ fontSize: '0.75rem', lineHeight: '1.25rem' }}>
-              Your response is stored privately for organizers. No automatic admission or internship is promised.{' '}
-              <em>(Standalone HTML preview mode: submits locally to unlock your share card.)</em>
+              Your response is stored privately for organizers. No automatic admission or internship is promised.
             </p>
           </form>
         ) : (
@@ -143,7 +179,7 @@ export default function RegisterSection() {
                 You’ve taken the first step.
               </h3>
               <p style={{ marginTop: '1rem', fontSize: '0.875rem', lineHeight: '1.75rem' }}>
-                Your interest in GATA 3.0 has been recorded in this preview session. This is not a confirmed place;
+                Your interest in GATA 3.0 has been recorded. This is not a confirmed place;
                 final eligibility and program details are awaiting announcement.
               </p>
             </div>
