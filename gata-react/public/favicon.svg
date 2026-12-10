@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="10" fill="#191919"/>
+  <text x="32" y="31" text-anchor="middle" fill="#ffffff" font-family="'Barlow Condensed', Impact, 'Arial Narrow', Arial, sans-serif" font-size="30" font-weight="800" textLength="52" lengthAdjust="spacingAndGlyphs">GATA</text>
+  <g transform="translate(32 0) skewX(-6) translate(-32 0)">
+    <rect x="8" y="36" width="48" height="22" fill="#8b181d"/>
+    <text x="32" y="54" text-anchor="middle" fill="#ffffff" font-family="'Barlow Condensed', Impact, 'Arial Narrow', Arial, sans-serif" font-size="22" font-weight="800" textLength="36" lengthAdjust="spacingAndGlyphs">3.0</text>
+  </g>
+</svg>
