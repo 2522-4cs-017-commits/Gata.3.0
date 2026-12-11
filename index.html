@@ -1955,7 +1955,11 @@ Registered interest; participation is subject to organizer confirmation.</textar
         });
       }
 
-      regForm.addEventListener('submit', function (e) {
+      // Google Apps Script web app that appends each registration to the Google Sheet.
+      const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwF6LaP3vUTdzKrTIH0twMZdbSe_Jg-LdnINawcNZusaYsXfobX8hpij69nVHcNajeO/exec';
+      const submitBtn = document.getElementById('submit-btn');
+
+      regForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         formError.classList.add('hidden');
         formError.textContent = '';
@@ -1988,6 +1992,36 @@ Registered interest; participation is subject to organizer confirmation.</textar
           formError.classList.remove('hidden');
           return;
         }
+
+        submitBtn.disabled = true;
+        try {
+          // text/plain keeps this a "simple" request, so no CORS preflight is needed
+          // (Apps Script web apps do not answer OPTIONS requests).
+          const res = await fetch(SHEET_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              fullName: fullName,
+              phone: phone,
+              email: email,
+              institution: String(formData.get('institution') || '').trim(),
+              degree: String(formData.get('degree') || '').trim(),
+              background: String(formData.get('background') || '').trim(),
+              referralSource: String(formData.get('referralSource') || '').trim(),
+              website: website,
+              availability: availability,
+              consent: consent
+            })
+          });
+          const result = await res.json();
+          if (!result.ok) throw new Error(result.error || 'Submission failed');
+        } catch (err) {
+          formError.textContent = 'We could not submit your registration. Please check your connection and try again.';
+          formError.classList.remove('hidden');
+          submitBtn.disabled = false;
+          return;
+        }
+        submitBtn.disabled = false;
 
         regForm.classList.add('hidden');
         regSuccess.classList.remove('hidden');

@@ -8,6 +8,10 @@
 
 var SHEET_NAME = 'Registrations';
 
+// Target spreadsheet (from its URL: /spreadsheets/d/<ID>/edit).
+// Leave empty to use the spreadsheet this script is attached to.
+var SPREADSHEET_ID = '17Vz9wDwWfk28TA0EhlCKfG8LWHQ3TkIiL7oDNbiY8dY';
+
 var HEADERS = [
   'Timestamp',
   'Full name',
@@ -75,7 +79,9 @@ function doGet() {
 }
 
 function getSheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
