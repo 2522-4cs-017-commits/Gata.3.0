@@ -221,9 +221,11 @@ export default function AttendingCard({ initialName = '' }) {
             <text x="1005" y="117" textAnchor="end" fontSize="24" letterSpacing="4">EDITION 03</text>
             <path d="M74 188H1006" stroke="#323232" strokeWidth="2" />
             <text x="74" y="279" fontSize="25" letterSpacing="5">THE NEXT CHAPTER STARTS HERE.</text>
-            <text x="68" y="412" fontSize="105" fontWeight="900" letterSpacing="-6">I’M</text>
-            <text x="68" y="522" fontSize="94" fontWeight="900" letterSpacing="-5">ATTENDING.</text>
-            <rect x="74" y="556" width="150" height="9" fill="#8b181d" />
+            <text x="68" y="412" fontSize="100" fontWeight="900" letterSpacing="-6">I’M</text>
+            <text x="68" y="512" fontSize="82" fontWeight="900" letterSpacing="-4">ATTENDING.</text>
+            <rect x="74" y="546" width="150" height="9" fill="#8b181d" />
+            {/* Photo circle sits in its own group, nudged right so it never touches the headline. */}
+            <g id="svg-portrait" transform="translate(12 0)">
             <circle cx="803" cy="478" r="186" fill="none" stroke="#8b181d" strokeWidth="3" />
             <circle id="svg-avatar-bg" cx="803" cy="478" r="174" fill={avatarIndex === 1 ? '#8b181d' : '#323232'} />
 
@@ -249,6 +251,7 @@ export default function AttendingCard({ initialName = '' }) {
                 {initials}
               </text>
             )}
+            </g>
 
             <g id="svg-name-lines">
               {nameLines.map((line, i) => (

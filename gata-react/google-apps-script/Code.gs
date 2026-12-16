@@ -78,6 +78,51 @@ function doGet() {
   return json({ ok: true, service: 'GATA 3.0 registrations' });
 }
 
+/**
+ * Cleanup helpers — run these by hand from the Apps Script editor
+ * (select the function in the toolbar, click Run). They are NOT reachable
+ * from the web app, so nobody can delete rows through the public URL.
+ *
+ * A row counts as test/demo data when the Full name starts with one of
+ * TEST_NAME_PREFIXES. Real registrations are never touched.
+ *   1. previewTestRows()  — only logs which rows WOULD be deleted (View → Logs)
+ *   2. deleteTestRows()   — deletes them (bottom-up so row numbers stay valid)
+ */
+var TEST_NAME_PREFIXES = ['[DEMO]', '[SIM-TEST]', 'TEST - delete me', '(FICTIONAL)'];
+
+function findTestRows_() {
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  var hits = [];
+  if (last < 2) return { sheet: sheet, hits: hits };
+  var names = sheet.getRange(2, 2, last - 1, 1).getValues();
+  for (var i = 0; i < names.length; i++) {
+    var name = String(names[i][0]).replace(/^'/, '').trim();
+    for (var p = 0; p < TEST_NAME_PREFIXES.length; p++) {
+      if (name.indexOf(TEST_NAME_PREFIXES[p]) === 0) {
+        hits.push({ row: i + 2, name: name });
+        break;
+      }
+    }
+  }
+  return { sheet: sheet, hits: hits };
+}
+
+function previewTestRows() {
+  var found = findTestRows_();
+  Logger.log('%s test row(s) would be deleted:', found.hits.length);
+  found.hits.forEach(function (h) { Logger.log('row %s: %s', h.row, h.name); });
+}
+
+function deleteTestRows() {
+  var found = findTestRows_();
+  for (var i = found.hits.length - 1; i >= 0; i--) {
+    found.sheet.deleteRow(found.hits[i].row);
+  }
+  Logger.log('Deleted %s test row(s). Rows left (incl. header): %s',
+    found.hits.length, found.sheet.getLastRow());
+}
+
 function getSheet() {
   var ss = SPREADSHEET_ID
     ? SpreadsheetApp.openById(SPREADSHEET_ID)
