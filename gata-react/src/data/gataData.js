@@ -18,10 +18,10 @@ export const WORKSHOPS = [
   {
     num: '01',
     date: 'Monday, Dec 21',
-    title: 'CyberShield',
-    track: 'Cybersecurity & Digital Resilience',
-    speaker: 'Industry Cybersecurity Expert',
-    focus: 'Cybersecurity fundamentals, Cyber Escape Room, and a 30-minute discussion about student challenges.',
+    title: 'Build with AI',
+    track: 'Vibe Coding & Agentic AI',
+    speaker: 'Industry Experts',
+    focus: 'AI-assisted development, agentic workflows, and building functional applications.',
   },
   {
     num: '02',
@@ -42,10 +42,10 @@ export const WORKSHOPS = [
   {
     num: '04',
     date: 'Thursday, Dec 24',
-    title: 'Build with AI',
-    track: 'Vibe Coding & Agentic AI',
-    speaker: 'Industry Experts',
-    focus: 'AI-assisted development, agentic workflows, and building functional applications.',
+    title: 'CyberShield',
+    track: 'Cybersecurity & Digital Resilience',
+    speaker: 'Industry Cybersecurity Expert',
+    focus: 'Cybersecurity fundamentals, Cyber Escape Room, and a 30-minute discussion about student challenges.',
   },
 ];
 
@@ -54,8 +54,8 @@ export const TIMETABLE = [
     date: 'Monday, Dec 21, 2026',
     time: '9:00 AM – 12:00 PM',
     venue: ['SF2'],
-    name: 'CyberShield',
-    track: 'Cybersecurity',
+    name: 'Build with AI',
+    track: 'Vibe Coding & Agentic AI',
   },
   {
     date: 'Tuesday, Dec 22, 2026',
@@ -75,8 +75,8 @@ export const TIMETABLE = [
     date: 'Thursday, Dec 24, 2026',
     time: '12:00 PM – 4:00 PM',
     venue: ['Ground Floor – Females', 'SL Lab – Males'],
-    name: 'Build with AI',
-    track: 'Vibe Coding & Agentic AI',
+    name: 'CyberShield',
+    track: 'Cybersecurity',
   },
   {
     date: 'All 4 Days (Dec 21 – 24)',
@@ -104,7 +104,7 @@ export const FAQS = [
   },
   {
     q: 'What will I learn?',
-    a: 'Each day focuses on practical technical skills: CyberShield (Cybersecurity & Digital Resilience), Code to Care (Python & Applied AI in Healthcare), DesignLab (Design Thinking & UI/UX Prototyping), and Build with AI (Vibe Coding & Agentic AI).',
+    a: 'Each day focuses on practical technical skills: Build with AI (Vibe Coding & Agentic AI), Code to Care (Python & Applied AI in Healthcare), DesignLab (Design Thinking & UI/UX Prototyping), and CyberShield (Cybersecurity & Digital Resilience).',
   },
   {
     q: 'Who can apply? Do I need AI experience?',

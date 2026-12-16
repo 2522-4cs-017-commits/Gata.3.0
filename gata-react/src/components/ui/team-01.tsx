@@ -52,6 +52,22 @@ const teamData: TeamMember[] = [
       "Recipient of numerous awards for teaching, research and consultancy",
     ],
   },
+  {
+    name: "Dr. Twaha Ahmed Minai",
+    role: "Computer Science Faculty · GU TECH",
+    image: "/images/mentor-dr-twaha.png",
+    qualifications: [
+      "PhD in Computer Science, Muhammad Ali Jinnah University",
+      "MSCS, Muhammad Ali Jinnah University",
+      "M.Phil. in Computer Science, University of Karachi",
+      "MCS, University of Karachi",
+      "Career began in the software industry in 1992; moved into academia in 2000",
+      "Faculty at PAF-KIET, IoBM, Bahria University, Iqra University, MAJU, DSU and IBA Karachi",
+      "Expertise in curriculum design, program coordination and faculty training, bridging academia and industry requirements",
+      "Published research; interests include Bioinformatics, NLP, Generative AI, Urdu NLP, human biometrics, machine learning and deep learning",
+      "Recent industry experience as a Technical Project Manager",
+    ],
+  },
 ];
 
 function FlipCard({
@@ -110,7 +126,7 @@ function FlipCard({
           <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-none text-white">
             {member.name}
           </h3>
-          <ul className="mt-3 flex-1 min-h-0 space-y-2 overflow-y-auto pr-1 text-sm leading-snug text-white">
+          <ul className="mt-3 flex-1 min-h-0 space-y-2 overflow-y-auto text-sm leading-snug text-white [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {member.qualifications.map((q) => (
               <li key={q} className="flex gap-2">
                 <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 bg-white" aria-hidden="true" />
