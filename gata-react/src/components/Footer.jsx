@@ -1,7 +1,10 @@
 import ArrowIcon from './common/ArrowIcon.jsx';
 import BrandMark from './common/BrandMark.jsx';
+import { useAnchor } from '../lib/navigation.js';
 
 export default function Footer() {
+  const anchor = useAnchor();
+
   return (
     <footer className="site-footer">
       <div className="container footer-top">
@@ -28,7 +31,7 @@ export default function Footer() {
           >
             Facebook ↗
           </a>
-          <a href="#register">Learn. Build. Stand out.</a>
+          <a href={anchor('#register')}>Learn. Build. Stand out.</a>
         </div>
       </div>
     </footer>

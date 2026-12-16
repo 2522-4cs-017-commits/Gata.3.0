@@ -3,9 +3,11 @@ import ArrowIcon from './common/ArrowIcon.jsx';
 import BrandMark from './common/BrandMark.jsx';
 import { MagnetizeButton } from '@/components/ui/magnetize-button';
 import { NAV_LINKS } from '../data/gataData.js';
+import { useAnchor } from '../lib/navigation.js';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const anchor = useAnchor();
 
   return (
     <header className="site-header">
@@ -14,13 +16,13 @@ export default function Header() {
 
         <nav aria-label="Main navigation" className="main-nav">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>{link.label}</a>
+            <a key={link.href} href={anchor(link.href)}>{link.label}</a>
           ))}
         </nav>
 
         <div className="header-actions">
           <MagnetizeButton
-            href="#register"
+            href={anchor('#register')}
             className="header-cta"
             particleCount={10}
             attractRadius={36}
@@ -46,7 +48,7 @@ export default function Header() {
 
       <nav id="mobile-nav" aria-label="Mobile navigation" className={isMenuOpen ? 'mobile-nav open' : 'mobile-nav'}>
         {NAV_LINKS.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setIsMenuOpen(false)}>{link.label}</a>
+          <a key={link.href} href={anchor(link.href)} onClick={() => setIsMenuOpen(false)}>{link.label}</a>
         ))}
       </nav>
     </header>

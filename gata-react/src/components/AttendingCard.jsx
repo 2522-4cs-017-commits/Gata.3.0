@@ -31,7 +31,12 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 export default function AttendingCard({ initialName = '' }) {
   const [cardName, setCardName] = useState(initialName);
   const [avatarIndex, setAvatarIndex] = useState(0);
-  const [photoDataUrl, setPhotoDataUrl] = useState('');
+  const [photo, setPhoto] = useState(null); // { src, w, h } — downscaled, aspect ratio kept
+  const [zoom, setZoom] = useState(1);
+  const [panX, setPanX] = useState(50);
+  const [panY, setPanY] = useState(50);
+  const [dragging, setDragging] = useState(false);
+  const photoDataUrl = photo ? photo.src : '';
   const [busy, setBusy] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [cardNotice, setCardNotice] = useState('');
@@ -45,6 +50,16 @@ export default function AttendingCard({ initialName = '' }) {
   const nameLines = computeNameLines(cardName);
   const initials = computeInitials(cardName);
 
+  // Place the photo inside the 348px circle box: cover-fit, then zoom and pan.
+  const photoBox = (() => {
+    const SIZE = 348;
+    if (!photo) return { x: 629, y: 304, w: SIZE, h: SIZE };
+    const scale = (SIZE / Math.min(photo.w, photo.h)) * zoom;
+    const w = photo.w * scale;
+    const h = photo.h * scale;
+    return { x: 629 - (w - SIZE) * (panX / 100), y: 304 - (h - SIZE) * (panY / 100), w, h };
+  })();
+
   function setBusyState(value) {
     busyRef.current = value;
     setBusy(value);
@@ -52,18 +67,34 @@ export default function AttendingCard({ initialName = '' }) {
 
   function chooseAvatar(idx) {
     setAvatarIndex(idx);
-    setPhotoDataUrl('');
+    setPhoto(null);
     setCardNotice('');
   }
 
-  async function handlePhotoChange(event) {
+  function resetPhotoFraming() {
+    setZoom(1);
+    setPanX(50);
+    setPanY(50);
+  }
+
+  function handlePhotoChange(event) {
     const input = event.target;
     const file = input.files && input.files[0];
-    if (!file) return;
+    input.value = '';
+    return loadPhotoFile(file);
+  }
+
+  function handleDrop(event) {
+    event.preventDefault();
+    setDragging(false);
+    return loadPhotoFile(event.dataTransfer.files && event.dataTransfer.files[0]);
+  }
+
+  async function loadPhotoFile(file) {
+    if (!file || busyRef.current) return;
     setCardNotice('');
     if (!ALLOWED_TYPES.includes(file.type) || file.size > MAX_PHOTO_BYTES) {
       setCardNotice('Choose a JPG, PNG or WebP image smaller than 5 MB.');
-      input.value = '';
       return;
     }
     setBusyState(true);
@@ -72,30 +103,24 @@ export default function AttendingCard({ initialName = '' }) {
       const img = new Image();
       img.src = url;
       await img.decode();
+      const shrink = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * shrink));
+      const h = Math.max(1, Math.round(img.naturalHeight * shrink));
       const canvas = document.createElement('canvas');
-      canvas.width = 600;
-      canvas.height = 600;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas unavailable');
-      const side = Math.min(img.naturalWidth, img.naturalHeight);
-      ctx.drawImage(
-        img,
-        (img.naturalWidth - side) / 2,
-        (img.naturalHeight - side) / 2,
-        side,
-        side,
-        0,
-        0,
-        600,
-        600
-      );
-      setPhotoDataUrl(canvas.toDataURL('image/jpeg', 0.88));
+      ctx.fillStyle = '#323232';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      setPhoto({ src: canvas.toDataURL('image/jpeg', 0.9), w, h });
+      resetPhotoFraming();
     } catch {
       setCardNotice('That image could not be opened. Please try another photo.');
     } finally {
       URL.revokeObjectURL(url);
       setBusyState(false);
-      input.value = '';
     }
   }
 
@@ -164,7 +189,13 @@ export default function AttendingCard({ initialName = '' }) {
         <strong>GU TECH</strong> page so the community can find you.
       </p>
 
-      <div className="card-preview-box">
+      <div
+        className="card-preview-box"
+        style={dragging ? { outline: '2px dashed #ffffff', outlineOffset: '-6px' } : undefined}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+      >
         <svg
           ref={svgRef}
           id="attending-svg"
@@ -200,12 +231,12 @@ export default function AttendingCard({ initialName = '' }) {
               <image
                 id="svg-photo"
                 href={photoDataUrl}
-                x="629"
-                y="304"
-                width="348"
-                height="348"
+                x={photoBox.x}
+                y={photoBox.y}
+                width={photoBox.w}
+                height={photoBox.h}
                 clipPath="url(#portrait-clip)"
-                preserveAspectRatio="xMidYMid slice"
+                preserveAspectRatio="none"
               />
             ) : avatarIndex === 2 ? (
               <g id="svg-minimal-avatar" clipPath="url(#portrait-clip)">
@@ -305,16 +336,45 @@ export default function AttendingCard({ initialName = '' }) {
             className="control-btn"
             particleCount={8}
             attractRadius={34}
-            onClick={() => setPhotoDataUrl('')}
+            onClick={() => setPhoto(null)}
           >
             Remove photo
           </MagnetizeButton>
         )}
       </div>
       <p style={{ marginTop: '0.75rem', fontSize: '0.875rem', lineHeight: '1.5rem' }}>
-        JPG, PNG or WebP · Max 5 MB. Photos are center-cropped and processed only in your browser; they are not
-        uploaded or saved.
+        JPG, PNG or WebP · Max 5 MB. You can also drop a photo onto the preview. Photos are processed only in your
+        browser; they are not uploaded or saved.
       </p>
+
+      {photo && (
+        <div id="photo-framing" style={{ marginTop: '1rem', display: 'grid', gap: '0.75rem' }}>
+          {[
+            ['Zoom', 'zoom-range', zoom, setZoom, 1, 3, 0.01],
+            ['Horizontal', 'pan-x-range', panX, setPanX, 0, 100, 1],
+            ['Vertical', 'pan-y-range', panY, setPanY, 0, 100, 1],
+          ].map(([label, id, value, setter, min, max, step]) => (
+            <label key={id} className="field-label" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <span style={{ width: '5.5rem' }}>{label}</span>
+              <input
+                id={id}
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={value}
+                onChange={(e) => setter(Number(e.target.value))}
+                style={{ flex: 1, accentColor: '#8b181d' }}
+              />
+            </label>
+          ))}
+          <div>
+            <button type="button" className="control-btn" onClick={resetPhotoFraming}>
+              Reset framing
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="card-actions-grid">
         <MagnetizeButton

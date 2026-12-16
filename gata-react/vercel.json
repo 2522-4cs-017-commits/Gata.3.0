@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/registered",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/registered/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/poster",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/poster/",
+      "destination": "/index.html"
+    }
+  ]
+}
