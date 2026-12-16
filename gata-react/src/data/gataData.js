@@ -18,8 +18,6 @@ export const WORKSHOPS = [
   {
     num: '01',
     date: 'Monday, Dec 21',
-    time: '9:00 AM – 12:00 PM',
-    venue: 'SF2',
     title: 'CyberShield',
     track: 'Cybersecurity & Digital Resilience',
     speaker: 'Industry Cybersecurity Expert',
@@ -28,8 +26,6 @@ export const WORKSHOPS = [
   {
     num: '02',
     date: 'Tuesday, Dec 22',
-    time: '12:00 PM – 4:00 PM',
-    venue: 'Ground Floor Lab',
     title: 'Code to Care',
     track: 'Python & Applied AI in Healthcare',
     speaker: 'Sir Shehzad',
@@ -38,8 +34,6 @@ export const WORKSHOPS = [
   {
     num: '03',
     date: 'Wednesday, Dec 23',
-    time: '12:00 PM – 4:00 PM',
-    venue: 'Ground Floor Lab',
     title: 'DesignLab',
     track: 'Design Thinking & UI/UX Prototyping',
     speaker: 'Sir Rauf',
@@ -48,8 +42,6 @@ export const WORKSHOPS = [
   {
     num: '04',
     date: 'Thursday, Dec 24',
-    time: '12:00 PM – 4:00 PM',
-    venue: 'Ground Floor - Females & SL Lab - Males',
     title: 'Build with AI',
     track: 'Vibe Coding & Agentic AI',
     speaker: 'Industry Experts',
@@ -57,12 +49,43 @@ export const WORKSHOPS = [
   },
 ];
 
-export const BOOTCAMP_ROW = {
-  date: 'All 4 Days (Dec 21 – 24)',
-  time: 'Full Bootcamp',
-  venue: 'GU TECH Korangi',
-  title: 'All 4 Days (Full Bootcamp & Certificate Track)',
-};
+export const TIMETABLE = [
+  {
+    date: 'Monday, Dec 21, 2026',
+    time: '9:00 AM – 12:00 PM',
+    venue: ['SF2'],
+    name: 'CyberShield',
+    track: 'Cybersecurity',
+  },
+  {
+    date: 'Tuesday, Dec 22, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor Lab'],
+    name: 'Code to Care',
+    track: 'Python & AI in Healthcare + Clinic Chatbot + AI video creation',
+  },
+  {
+    date: 'Wednesday, Dec 23, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor Lab'],
+    name: 'DesignLab',
+    track: 'UI/UX Design & App Prototyping (Design Thinking)',
+  },
+  {
+    date: 'Thursday, Dec 24, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor – Females', 'SL Lab – Males'],
+    name: 'Build with AI',
+    track: 'Vibe Coding & Agentic AI',
+  },
+  {
+    date: 'All 4 Days (Dec 21 – 24)',
+    time: 'Full Bootcamp',
+    venue: ['GU TECH Korangi'],
+    name: 'All 4 Days',
+    track: 'Full Bootcamp & Certificate Track',
+  },
+];
 
 export const INTERNSHIP_STEPS = [
   { num: '01', title: 'Participate', desc: 'Attend the four-day technical workshop program.' },

@@ -1,6 +1,6 @@
 import ArrowIcon from './common/ArrowIcon.jsx';
 import SectionLabel from './common/SectionLabel.jsx';
-import { WORKSHOPS } from '../data/gataData.js';
+import { WORKSHOPS, TIMETABLE } from '../data/gataData.js';
 
 export default function WorkshopsSection() {
   return (
@@ -18,7 +18,7 @@ export default function WorkshopsSection() {
       </div>
 
       <div className="workshops-grid">
-        {WORKSHOPS.map((w) => (
+        {WORKSHOPS.map((w, i) => (
           <article key={w.num} className="workshop-card">
             <div className="workshop-top">
               <span className="workshop-num">{w.num}</span>
@@ -28,7 +28,7 @@ export default function WorkshopsSection() {
             <h3 className="workshop-title">{w.title}</h3>
             <p className="workshop-track">{w.track}</p>
             <p className="workshop-focus">{w.focus}</p>
-            <p className="workshop-time">{w.time}</p>
+            <p className="workshop-time">{TIMETABLE[i].time}</p>
           </article>
         ))}
       </div>

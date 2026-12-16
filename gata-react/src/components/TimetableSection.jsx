@@ -1,5 +1,5 @@
 import SectionLabel from './common/SectionLabel.jsx';
-import { WORKSHOPS, BOOTCAMP_ROW } from '../data/gataData.js';
+import { TIMETABLE } from '../data/gataData.js';
 
 export default function TimetableSection() {
   return (
@@ -16,39 +16,32 @@ export default function TimetableSection() {
           <caption className="sr-only">GATA 3.0 official workshop schedule, December 21–24, 2026</caption>
           <thead>
             <tr>
-              <th scope="col">Day &amp; Date</th>
+              <th scope="col">Day &amp; date</th>
               <th scope="col">Time</th>
               <th scope="col">Venue</th>
-              <th scope="col">Workshop / Track Title</th>
-              <th scope="col">Speaker</th>
-              <th scope="col">Key focus</th>
+              <th scope="col">Workshop / track title</th>
             </tr>
           </thead>
           <tbody>
-            {WORKSHOPS.map((w) => (
-              <tr key={w.num}>
-                <th scope="row" className="nowrap">{w.date}</th>
-                <td className="nowrap">{w.time}</td>
-                <td>{w.venue}</td>
+            {TIMETABLE.map((row) => (
+              <tr key={row.date}>
+                <th scope="row" className="nowrap">{row.date}</th>
+                <td className="nowrap">{row.time}</td>
                 <td>
-                  <strong>{w.title}</strong>
-                  <br />
-                  {w.track}
+                  {row.venue.map((v, i) => (
+                    <span key={v}>
+                      {i > 0 && <br />}
+                      {v}
+                    </span>
+                  ))}
                 </td>
-                <td>{w.speaker}</td>
-                <td>{w.focus}</td>
+                <td>
+                  <strong>{row.name}</strong>
+                  <br />
+                  {row.track}
+                </td>
               </tr>
             ))}
-            <tr>
-              <th scope="row" className="nowrap">{BOOTCAMP_ROW.date}</th>
-              <td className="nowrap">{BOOTCAMP_ROW.time}</td>
-              <td>{BOOTCAMP_ROW.venue}</td>
-              <td>
-                <strong>{BOOTCAMP_ROW.title}</strong>
-              </td>
-              <td aria-label="Not applicable">—</td>
-              <td aria-label="Not applicable">—</td>
-            </tr>
           </tbody>
         </table>
       </div>
