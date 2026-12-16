@@ -5,7 +5,12 @@ import AttendingCard from './AttendingCard.jsx';
 import { MagnetizeButton } from '@/components/ui/magnetize-button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SHEET_ENDPOINT = import.meta.env.VITE_SHEET_ENDPOINT;
+// Google Apps Script web app that appends registrations to the Google Sheet.
+// This URL is public by design (it is visible in the built site either way);
+// set VITE_SHEET_ENDPOINT to override it, e.g. to point at a test sheet.
+const DEFAULT_SHEET_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbwF6LaP3vUTdzKrTIH0twMZdbSe_Jg-LdnINawcNZusaYsXfobX8hpij69nVHcNajeO/exec';
+const SHEET_ENDPOINT = import.meta.env.VITE_SHEET_ENDPOINT || DEFAULT_SHEET_ENDPOINT;
 
 export default function RegisterSection() {
   const [submitted, setSubmitted] = useState(false);
