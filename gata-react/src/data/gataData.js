@@ -52,6 +52,44 @@ export const WORKSHOPS = [
 export const WORKSHOP_TIME = '09:00 AM — 01:00 PM';
 export const TIMETABLE_TIME = '9 AM–1 PM';
 
+export const TIMETABLE = [
+  {
+    date: 'Monday, Dec 21, 2026',
+    time: '9:00 AM – 12:00 PM',
+    venue: ['SF2'],
+    name: 'CyberShield',
+    track: 'Cybersecurity',
+  },
+  {
+    date: 'Tuesday, Dec 22, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor Lab'],
+    name: 'Code to Care',
+    track: 'Python & AI in Healthcare + Clinic Chatbot + AI video creation',
+  },
+  {
+    date: 'Wednesday, Dec 23, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor Lab'],
+    name: 'DesignLab',
+    track: 'UI/UX Design & App Prototyping (Design Thinking)',
+  },
+  {
+    date: 'Thursday, Dec 24, 2026',
+    time: '12:00 PM – 4:00 PM',
+    venue: ['Ground Floor – Females', 'SL Lab – Males'],
+    name: 'Build with AI',
+    track: 'Vibe Coding & Agentic AI',
+  },
+  {
+    date: 'All 4 Days (Dec 21 – 24)',
+    time: 'Full Bootcamp',
+    venue: ['GU TECH Korangi'],
+    name: 'All 4 Days',
+    track: 'Full Bootcamp & Certificate Track',
+  },
+];
+
 export const INTERNSHIP_STEPS = [
   { num: '01', title: 'Participate', desc: 'Attend the four-day technical workshop program.' },
   { num: '02', title: 'Demonstrate', desc: 'Show your understanding, engagement and technical ability.' },
