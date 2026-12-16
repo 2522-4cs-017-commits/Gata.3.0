@@ -1,6 +1,6 @@
 import ArrowIcon from './common/ArrowIcon.jsx';
 import SectionLabel from './common/SectionLabel.jsx';
-import { WORKSHOPS, WORKSHOP_TIME } from '../data/gataData.js';
+import { WORKSHOPS } from '../data/gataData.js';
 
 export default function WorkshopsSection() {
   return (
@@ -28,7 +28,7 @@ export default function WorkshopsSection() {
             <h3 className="workshop-title">{w.title}</h3>
             <p className="workshop-track">{w.track}</p>
             <p className="workshop-focus">{w.focus}</p>
-            <p className="workshop-time">{WORKSHOP_TIME}</p>
+            <p className="workshop-time">{w.time}</p>
           </article>
         ))}
       </div>

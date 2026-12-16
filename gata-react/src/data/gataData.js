@@ -9,7 +9,7 @@ export const NAV_LINKS = [
 
 export const GLANCE = [
   { num: '01', val: '4 days', desc: 'Hands-on technical workshops' },
-  { num: '02', val: '9 AM — 1 PM', desc: 'On each program day' },
+  { num: '02', val: '3–4 hours', desc: 'Of workshops on each program day' },
   { num: '03', val: '4 workshops', desc: 'Cybersecurity, AI, design & more' },
   { num: '04', val: 'GU TECH', desc: 'December 21–24, 2026' },
 ];
@@ -18,6 +18,8 @@ export const WORKSHOPS = [
   {
     num: '01',
     date: 'Monday, Dec 21',
+    time: '9:00 AM – 12:00 PM',
+    venue: 'SF2',
     title: 'CyberShield',
     track: 'Cybersecurity & Digital Resilience',
     speaker: 'Industry Cybersecurity Expert',
@@ -26,6 +28,8 @@ export const WORKSHOPS = [
   {
     num: '02',
     date: 'Tuesday, Dec 22',
+    time: '12:00 PM – 4:00 PM',
+    venue: 'Ground Floor Lab',
     title: 'Code to Care',
     track: 'Python & Applied AI in Healthcare',
     speaker: 'Sir Shehzad',
@@ -34,6 +38,8 @@ export const WORKSHOPS = [
   {
     num: '03',
     date: 'Wednesday, Dec 23',
+    time: '12:00 PM – 4:00 PM',
+    venue: 'Ground Floor Lab',
     title: 'DesignLab',
     track: 'Design Thinking & UI/UX Prototyping',
     speaker: 'Sir Rauf',
@@ -42,6 +48,8 @@ export const WORKSHOPS = [
   {
     num: '04',
     date: 'Thursday, Dec 24',
+    time: '12:00 PM – 4:00 PM',
+    venue: 'Ground Floor - Females & SL Lab - Males',
     title: 'Build with AI',
     track: 'Vibe Coding & Agentic AI',
     speaker: 'Industry Experts',
@@ -49,8 +57,12 @@ export const WORKSHOPS = [
   },
 ];
 
-export const WORKSHOP_TIME = '09:00 AM — 01:00 PM';
-export const TIMETABLE_TIME = '9 AM–1 PM';
+export const BOOTCAMP_ROW = {
+  date: 'All 4 Days (Dec 21 – 24)',
+  time: 'Full Bootcamp',
+  venue: 'GU TECH Korangi',
+  title: 'All 4 Days (Full Bootcamp & Certificate Track)',
+};
 
 export const INTERNSHIP_STEPS = [
   { num: '01', title: 'Participate', desc: 'Attend the four-day technical workshop program.' },
@@ -65,7 +77,7 @@ export const FAQS = [
   },
   {
     q: 'When and where will the sessions take place?',
-    a: 'Sessions run from 9:00 AM to 1:00 PM on each of the four workshop days (December 21–24, 2026) at GU TECH Campus, Korangi, Karachi.',
+    a: 'Sessions run on each of the four workshop days (December 21–24, 2026) at GU TECH Campus, Korangi, Karachi. Monday runs 9:00 AM–12:00 PM; Tuesday to Thursday run 12:00–4:00 PM. Venues are listed in the timetable.',
   },
   {
     q: 'What will I learn?',

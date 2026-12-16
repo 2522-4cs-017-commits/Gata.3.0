@@ -90,7 +90,7 @@ export default function RegisterSection() {
           form does not confirm admission.
         </p>
         <div className="register-meta">
-          <p>December 21–24, 2026 · 9:00 AM–1:00 PM</p>
+          <p>December 21–24, 2026</p>
           <p style={{ marginTop: '0.75rem' }}>GU TECH Campus, Korangi, Karachi</p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function RegisterSection() {
             </label>
             <label className="check-label sm-span-2">
               <input name="availability" type="checkbox" required />
-              <span>I can attend all four program days from 9:00 AM to 1:00 PM.</span>
+              <span>I can attend all four program days (December 21–24) as per the timetable.</span>
             </label>
             <label className="check-label sm-span-2">
               <input name="consent" type="checkbox" required />
