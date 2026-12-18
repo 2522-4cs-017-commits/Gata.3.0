@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import ArrowIcon from './common/ArrowIcon.jsx';
 import SectionLabel from './common/SectionLabel.jsx';
 import { MagnetizeButton } from '@/components/ui/magnetize-button';
@@ -12,14 +12,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_SHEET_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbwF6LaP3vUTdzKrTIH0twMZdbSe_Jg-LdnINawcNZusaYsXfobX8hpij69nVHcNajeO/exec';
 const SHEET_ENDPOINT = import.meta.env.VITE_SHEET_ENDPOINT || DEFAULT_SHEET_ENDPOINT;
+// Give up on a silent server after this long, so a weak connection never leaves the
+// button stuck on "Submitting…" (the person can simply try again).
+const SUBMIT_TIMEOUT_MS = 25000;
 
 export default function RegisterSection() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+  // A ref (not state) so a burst of submits in the same instant is also ignored.
+  const submittingRef = useRef(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (submitting) return;
+    if (submittingRef.current) return;
     setFormError('');
 
     const formData = new FormData(e.currentTarget);
@@ -48,13 +53,17 @@ export default function RegisterSection() {
     }
 
     if (SHEET_ENDPOINT) {
+      submittingRef.current = true;
       setSubmitting(true);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
       try {
         // text/plain keeps this a "simple" request, so no CORS preflight is
         // needed (Apps Script web apps do not answer OPTIONS requests).
         const res = await fetch(SHEET_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          signal: controller.signal,
           body: JSON.stringify({
             fullName,
             phone,
@@ -70,11 +79,19 @@ export default function RegisterSection() {
         });
         const result = await res.json();
         if (!result.ok) throw new Error(result.error || 'Submission failed');
-      } catch {
-        setFormError('We could not submit your registration. Please check your connection and try again.');
+      } catch (err) {
+        setFormError(
+          err && err.name === 'AbortError'
+            ? 'This is taking longer than expected. Please check your connection and try again.'
+            : 'We could not submit your registration. Please check your connection and try again.'
+        );
+        submittingRef.current = false;
         setSubmitting(false);
         return;
+      } finally {
+        clearTimeout(timer);
       }
+      submittingRef.current = false;
       setSubmitting(false);
     } else {
       console.warn('VITE_SHEET_ENDPOINT is not set: registration was NOT saved anywhere.');

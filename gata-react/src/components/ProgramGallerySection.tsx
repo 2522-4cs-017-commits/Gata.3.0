@@ -6,7 +6,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 2',
     binomial: 'Design Thinking & Problem Framing',
     photo: {
-      url: '/images/gata-day2-lecture.jpg',
+      url: '/images/gata-day2-lecture.webp',
       text: 'GATA 2.0 Day 2 mentor explaining problem framing on the projector screen at GU TECH',
       pos: 'center',
       by: 'GU TECH',
@@ -16,7 +16,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 2',
     binomial: 'Interactive Classroom Session',
     photo: {
-      url: '/images/gata-day2-session.jpg',
+      url: '/images/gata-day2-session.webp',
       text: 'GATA 2.0 Day 2 interactive classroom discussion with mentor and participants at GU TECH',
       pos: '65% center',
       by: 'GU TECH',
@@ -26,7 +26,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 3',
     binomial: 'Participant Q&A & Engagement',
     photo: {
-      url: '/images/gata-day3-qa.jpg',
+      url: '/images/gata-day3-qa.webp',
       text: 'GATA 2.0 Day 3 participant asking a question on microphone during the session',
       pos: 'center',
       by: 'GU TECH',
@@ -36,7 +36,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 3',
     binomial: 'Hands-On Team Collaboration',
     photo: {
-      url: '/images/gata-day3-collab.jpg',
+      url: '/images/gata-day3-collab.webp',
       text: 'GATA 2.0 Day 3 students collaborating together on a laptop during the workshop',
       pos: 'center',
       by: 'GU TECH',
@@ -46,7 +46,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 3',
     binomial: 'Mentor-Guided Discussion',
     photo: {
-      url: '/images/gata-day3-discussion.jpg',
+      url: '/images/gata-day3-discussion.webp',
       text: 'GATA 2.0 Day 3 live discussion between participants and mentor at GU TECH',
       pos: 'center',
       by: 'GU TECH',
@@ -56,7 +56,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 4',
     binomial: 'Python & Cybersecurity Session',
     photo: {
-      url: '/images/gata-day4-python-cyber.jpg',
+      url: '/images/gata-day4-python-cyber.webp',
       text: 'GATA 2.0 Day 4 session on Python and Cybersecurity with speaker and students',
       pos: 'center',
       by: 'GU TECH',
@@ -66,7 +66,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 4',
     binomial: 'AI Threat Hunting Demo',
     photo: {
-      url: '/images/gata-day4-threat-hunting.jpg',
+      url: '/images/gata-day4-threat-hunting.webp',
       text: 'GATA 2.0 Day 4 live AI-based threat hunting platform demonstration and Q&A',
       pos: 'center',
       by: 'GU TECH',
@@ -76,7 +76,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     common: 'GATA 2.0 · Day 4',
     binomial: 'Cohort Learning Experience',
     photo: {
-      url: '/images/gata-day4-cohort.jpg',
+      url: '/images/gata-day4-cohort.webp',
       text: 'GATA 2.0 Day 4 cohort attending the Python and Cybersecurity workshop at GU TECH',
       pos: 'center',
       by: 'GU TECH',

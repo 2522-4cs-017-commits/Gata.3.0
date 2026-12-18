@@ -192,6 +192,8 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                   <img
                     src={item.photo.url}
                     alt={item.photo.text}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                     style={{ objectPosition: item.photo.pos || 'center' }}

@@ -14,7 +14,7 @@ const teamData: TeamMember[] = [
   {
     name: "Dr. Rauf",
     role: "AI & Digital Transformation Expert · GU TECH",
-    image: "/images/mentor-dr-rauf.png",
+    image: "/images/mentor-dr-rauf.webp",
     qualifications: [
       "PhD & MPhil in Computer Science, University of Karachi",
       "20+ years in AI research, teaching, product development and consultancy",
@@ -28,7 +28,7 @@ const teamData: TeamMember[] = [
   {
     name: "Dr. Muhammad Shahzad",
     role: "Computer Science Faculty · GU TECH",
-    image: "/images/mentor-dr-shahzad.png",
+    image: "/images/mentor-dr-shahzad.webp",
     qualifications: [
       "PhD in Computer Science, FAST-NUCES (2023): deep learning for drug-response prediction in cancer cell lines",
       "Double master’s in Computer Science (Hamdard University & FUUAST); BS Computer Science, Shah Abdul Latif University",
@@ -41,7 +41,7 @@ const teamData: TeamMember[] = [
   {
     name: "Dr. Khubaib Ahmed Qureshi",
     role: "Data Science Expert · CS Faculty, GU TECH",
-    image: "/images/mentor-dr-khubaib.png",
+    image: "/images/mentor-dr-khubaib.webp",
     qualifications: [
       "PhD in Data Sciences",
       "26 years of teaching, research and consultancy experience",
@@ -55,7 +55,7 @@ const teamData: TeamMember[] = [
   {
     name: "Dr. Twaha Ahmed Minai",
     role: "Computer Science Faculty · GU TECH",
-    image: "/images/mentor-dr-twaha.png",
+    image: "/images/mentor-dr-twaha.webp",
     qualifications: [
       "PhD in Computer Science, Muhammad Ali Jinnah University",
       "MSCS, Muhammad Ali Jinnah University",
@@ -105,6 +105,8 @@ function FlipCard({
             className="w-full flex-1 min-h-0 object-cover object-top"
             src={member.image}
             alt={member.name}
+            loading="lazy"
+            decoding="async"
           />
           <div className="p-4 text-center">
             <h3 className="text-xl font-medium leading-tight text-foreground">{member.name}</h3>

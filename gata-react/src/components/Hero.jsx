@@ -21,7 +21,8 @@ export default function Hero() {
         ) : (
           <img
             id="hero-img"
-            src="/hero-building.png"
+            fetchpriority="high"
+            src="/hero-building.webp"
             alt={HERO_ALT}
             className="hero-img"
             onError={() => setImgFailed(true)}
